@@ -11,7 +11,7 @@ This library implements Expo's [remote build cache provider interface](https://d
 When you run local development builds with `npx expo run:[android|ios]`, this plugin:
 
 1. **Checks for existing builds**: Searches GitHub Releases for a cached build matching your project's current fingerprint
-2. **Downloads if available**: If a matching build exists, downloads and launches it instead of compiling from scratch  
+2. **Downloads if available**: If a matching build exists, downloads and launches it instead of compiling from scratch
 3. **Uploads new builds**: If no cache exists, compiles normally and uploads the resulting binary to GitHub Releases for future use
 
 This integration with Expo's build caching system can save significant time during development, especially for large projects or when switching between branches with similar dependencies. Instead of waiting for full compilation every time, you can reuse previously built binaries when your project's fingerprint hasn't changed.
@@ -32,6 +32,7 @@ bun add @eggl-js/expo-github-cache -d
 > [!TIP]
 >
 > If you prefer to use the GitHub NPM registry, you can install the package directly from there:
+>
 > ```bash
 > npm install @roberteggl/expo-github-cache --registry=https://npm.pkg.github.com
 > ```
@@ -96,7 +97,7 @@ When you run a build command, the plugin:
 
 ## Requirements
 
-- Node.js 18 or higher
+- Node.js 22 or higher
 - Expo SDK 56 or 57 (uses `@expo/config` build cache provider types)
 - GitHub repository with release permissions
 - GitHub authentication via `GITHUB_TOKEN`, `GH_TOKEN`, or `gh auth login`
@@ -104,10 +105,10 @@ When you run a build command, the plugin:
 
 ## Environment Variables
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `GITHUB_TOKEN` | No* | GitHub Personal Access Token with repo permissions |
-| `GH_TOKEN` | No* | Alternative token env var (same permissions as above) |
+| Variable       | Required | Description                                           |
+| -------------- | -------- | ----------------------------------------------------- |
+| `GITHUB_TOKEN` | No*      | GitHub Personal Access Token with repo permissions    |
+| `GH_TOKEN`     | No*      | Alternative token env var (same permissions as above) |
 
 \* At least one auth method is required: `GITHUB_TOKEN`, `GH_TOKEN`, or an authenticated `gh` CLI session.
 
@@ -120,11 +121,13 @@ Contributions are welcome! Please feel free to submit issues, feature requests, 
 This plugin extends the functionality of Expo's [basic GitHub cache provider example](https://github.com/expo/examples/tree/master/with-github-remote-build-cache-provider). Here's when to use each:
 
 **Use the base example if:**
+
 - You want a simple, minimal implementation to understand the concepts
 - You prefer to copy and customize the code directly in your project
 - You need a starting point for building your own custom cache provider
 
 **Use this plugin if:**
+
 - You want a production-ready, installable package and want to keep your project clean
 - You prefer npm/bun package management over copying files
 - You want additional features like comprehensive error handling and logging
